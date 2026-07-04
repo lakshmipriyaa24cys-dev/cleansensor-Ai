@@ -1,0 +1,6 @@
+{
+  "name": "CleanAir Guardian",
+  "description": "Real-time AI-powered Environmental Health Assistant with Bluetooth sensor, live clean routing, and municipal air safety alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

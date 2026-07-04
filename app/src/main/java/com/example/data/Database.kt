@@ -1,0 +1,39 @@
+package com.example.data
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+
+@Database(
+    entities = [
+        HealthProfile::class,
+        ExposureRecord::class,
+        MunicipalAlert::class,
+        ChatMessage::class
+    ],
+    version = 1,
+    exportSchema = false
+)
+abstract class GuardianDatabase : RoomDatabase() {
+    abstract fun guardianDao(): GuardianDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: GuardianDatabase? = null
+
+        fun getDatabase(context: Context): GuardianDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    GuardianDatabase::class.java,
+                    "guardian_database"
+                )
+                .fallbackToDestructiveMigration()
+                .build()
+                INSTANCE = instance
+                instance
+            }
+        }
+    }
+}
